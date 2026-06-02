@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ifanea Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --beige:       #F5EFE6;
+      --beige-dark:  #E8DECE;
+      --beige-mid:   #D9CCBA;
+      --bordeaux:    #6B1A2A;
+      --bordeaux-dk: #4D1020;
+      --bordeaux-lt: #8C2A3E;
+      --text-dark:   #2A1A1A;
+      --text-mid:    #5C3D3D;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--beige);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(245,239,230,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--beige-mid);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; letter-spacing: 0.12em;
+      color: var(--bordeaux);
+      text-transform: uppercase; text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--text-mid);
+      text-decoration: none; transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--bordeaux); }
+
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-toggle span { display: block; width: 24px; height: 1.5px; background: var(--bordeaux); transition: .3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(107,26,42,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 10% 80%, rgba(107,26,42,0.06) 0%, transparent 70%),
+        var(--beige);
+      position: relative; overflow: hidden;
+    }
+
+    .hero-ornament {
+      position: absolute; width: 420px; height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgba(107,26,42,0.12);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .hero-ornament:nth-child(2) { width: 620px; height: 620px; border-color: rgba(107,26,42,0.07); }
+    .hero-ornament:nth-child(3) { width: 820px; height: 820px; border-color: rgba(107,26,42,0.04); }
+
+    #logo-img {
+      width: 130px; height: 130px; object-fit: contain;
+      margin-bottom: 2rem;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 300; letter-spacing: 0.25em;
+      color: var(--bordeaux);
+      text-transform: uppercase; line-height: 1;
+      animation: fadeUp .9s .15s ease both;
+    }
+
+    .hero-sub {
+      font-size: 0.72rem; font-weight: 400; letter-spacing: 0.35em;
+      color: var(--text-mid); text-transform: uppercase;
+      margin-top: 1.2rem;
+      animation: fadeUp .9s .3s ease both;
+    }
+
+    .hero-divider {
+      width: 60px; height: 1px; background: var(--bordeaux);
+      margin: 2rem auto;
+      animation: fadeUp .9s .45s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: .85rem 2.8rem;
+      border: 1.5px solid var(--bordeaux);
+      color: var(--bordeaux);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; text-decoration: none;
+      transition: background .3s, color .3s;
+      animation: fadeUp .9s .6s ease both;
+    }
+    .hero-cta:hover { background: var(--bordeaux); color: var(--beige); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 4rem; }
+    section:nth-child(even) { background: var(--beige-dark); }
+
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-tag {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3em;
+      color: var(--bordeaux); text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+      color: var(--text-dark); margin-top: .5rem; letter-spacing: 0.08em;
+    }
+    .section-line {
+      width: 50px; height: 1px; background: var(--bordeaux);
+      margin: 1.2rem auto 0;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--beige);
+      border: 1px solid var(--beige-mid);
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(107,26,42,0.12); }
+
+    .product-img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      background: var(--beige-mid);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .product-img-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--beige-mid) 0%, var(--beige-dark) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .7rem; color: var(--bordeaux-lt);
+    }
+    .product-img-placeholder svg { opacity: .35; }
+    .product-img-placeholder span { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; opacity: .5; }
+
+    .product-badge {
+      position: absolute; top: 1.2rem; left: 1.2rem;
+      background: var(--bordeaux); color: var(--beige);
+      font-size: .6rem; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; padding: .3rem .8rem;
+    }
+
+    .product-info { padding: 1.5rem; }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 400; color: var(--text-dark);
+    }
+    .product-desc {
+      font-size: .72rem; color: var(--text-mid); margin-top: .4rem; line-height: 1.7;
+    }
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300; color: var(--bordeaux);
+      margin-top: 1rem;
+    }
+
+    .btn-shopify {
+      display: block; width: 100%; margin-top: 1.2rem;
+      padding: .75rem; text-align: center;
+      background: var(--bordeaux); color: var(--beige);
+      font-size: .68rem; font-weight: 600; letter-spacing: .2em;
+      text-transform: uppercase; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background .25s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn-shopify:hover { background: var(--bordeaux-dk); }
+
+    /* Color swatches for ensembles */
+    .color-swatches { display: flex; gap: .5rem; margin-top: .8rem; flex-wrap: wrap; }
+    .swatch {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer; transition: border-color .2s;
+    }
+    .swatch:hover, .swatch.active { border-color: var(--bordeaux); }
+
+    /* ── ABOUT ── */
+    #about {
+      max-width: 700px; margin: 0 auto;
+      text-align: center;
+    }
+    #about p {
+      font-size: .85rem; line-height: 2; color: var(--text-mid);
+      margin-top: 1rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bordeaux); }
+    #contact .section-tag { color: var(--beige-mid); }
+    #contact .section-title { color: var(--beige); }
+    #contact .section-line { background: var(--beige-mid); }
+
+    .contact-grid {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem;
+      max-width: 800px; margin: 0 auto;
+    }
+
+    .contact-card {
+      flex: 1 1 200px; max-width: 220px;
+      background: rgba(245,239,230,.08);
+      border: 1px solid rgba(245,239,230,.2);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      transition: background .3s, transform .3s;
+    }
+    .contact-card:hover { background: rgba(245,239,230,.15); transform: translateY(-4px); }
+
+    .contact-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+    .contact-platform {
+      font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--beige-mid); font-weight: 600;
+    }
+    .contact-handle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--beige);
+      margin-top: .3rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bordeaux-dk);
+      color: rgba(245,239,230,.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; gap: 1.5rem;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--beige); padding: 2rem;
+        border-bottom: 1px solid var(--beige-mid);
+      }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+      section { padding: 4rem 1.5rem; }
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" style="display:flex;align-items:center;">
+    <img src="logo.jpeg" alt="Ifanea Studio" style="height:48px;width:auto;object-fit:contain;"/>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#burkinis">Burkinis</a></li>
+    <li><a href="#ensembles">Ensembles</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+
+  <img id="logo-img" src="logo.jpeg" alt="Ifanea Studio" style="width:200px;height:auto;object-fit:contain;margin-bottom:2rem;animation:fadeUp .9s ease both;border-radius:8px;"/>
+
+  <h1 class="hero-title" style="display:none;">Ifanea Studio</h1>
+  <p class="hero-sub">Modestie · Élégance · Style</p>
+  <div class="hero-divider"></div>
+  <a href="#burkinis" class="hero-cta">Découvrir la collection</a>
+</section>
+
+<!-- BURKINIS -->
+<section id="burkinis">
+  <div class="section-header">
+    <p class="section-tag">Collection</p>
+    <h2 class="section-title">Nos Burkinis</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- Burkini Modèle 1 -->
+    <div class="product-card">
+      <div style="position:relative;overflow:hidden;">
+        <!-- Slides -->
+        <img id="b1-jaune"      src="burkini1-jaune.jpeg"     alt="Burkini Jaune"   style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:block;"/>
+        <img id="b1-noir-rouge" src="burkini1-noir-rouge.jpeg" alt="Burkini Noir/Rouge" style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <img id="b1-noir-jaune" src="burkini1-noir-jaune.jpeg" alt="Burkini Noir/Jaune"  style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <img id="b1-rose"       src="burkini1-rose.jpeg"       alt="Burkini Rose"    style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <img id="b1-marron"     src="burkini1-marron.jpeg"     alt="Burkini Marron"  style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <img id="b1-marine"     src="burkini1-marine.jpeg"     alt="Burkini Marine"  style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <span class="product-badge">Burkini</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Burkini Modèle I</h3>
+        <p class="product-desc">Burkini avec manchettes bicolores contrastées. Coupe ample, tissu résistant à l'eau. Voile inclus.</p>
+        <div class="color-swatches" style="margin-top:.8rem;">
+          <div class="swatch active" title="Jaune" style="background:#F5E06A;" onclick="switchB1('b1-jaune',this,'Jaune')"></div>
+          <div class="swatch" title="Noir / Rouge" style="background:#1C1C1C;border:2px solid #8B0000;" onclick="switchB1('b1-noir-rouge',this,'Noir · Rouge')"></div>
+          <div class="swatch" title="Noir / Jaune" style="background:#1C1C1C;border:2px solid #F5E06A;" onclick="switchB1('b1-noir-jaune',this,'Noir · Jaune')"></div>
+          <div class="swatch" title="Rose" style="background:#E8B4C0;" onclick="switchB1('b1-rose',this,'Rose')"></div>
+          <div class="swatch" title="Marron / Crème" style="background:#3B2314;" onclick="switchB1('b1-marron',this,'Marron · Crème')"></div>
+          <div class="swatch" title="Marine / Orange" style="background:#1A2744;" onclick="switchB1('b1-marine',this,'Marine · Orange')"></div>
+        </div>
+        <p id="b1-colorLabel" style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-mid);margin-top:.4rem;">Jaune</p>
+        <p class="product-price">25,00 €</p>
+        <button class="btn-shopify" id="btn-b1" onclick="ajouterAuPanier(selectedVariants.b1, this)">Ajouter au panier</button>
+      </div>
+    </div>
+
+    <!-- Burkini Modèle 2 -->
+    <div class="product-card">
+      <div style="position:relative;overflow:hidden;">
+        <img id="b2-anis"  src="burkini2-anis.jpeg"  alt="Burkini II Vert anis"    style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:block;"/>
+        <img id="b2-kaki"  src="burkini2-kaki.jpeg"  alt="Burkini II Kaki"         style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <img id="b2-noir"  src="burkini2-noir.jpeg"  alt="Burkini II Noir"         style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <img id="b2-taupe" src="burkini2-taupe.jpeg" alt="Burkini II Taupe"        style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <img id="b2-jaune" src="burkini2-jaune.jpeg" alt="Burkini II Jaune pastel" style="width:100%;width:100%;object-fit:contain;background:#F5EFE6;display:none;"/>
+        <span class="product-badge">Burkini</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Burkini Modèle II</h3>
+        <p class="product-desc">Burkini avec boutonnage sur le devant. Coupe structurée, tissu résistant à l'eau. Voile inclus.</p>
+        <div class="color-swatches" style="margin-top:.8rem;">
+          <div class="swatch active" title="Vert anis" style="background:#A8D060;" onclick="switchB2('b2-anis',this,'Vert anis')"></div>
+          <div class="swatch" title="Kaki foncé"   style="background:#3B4A2F;" onclick="switchB2('b2-kaki',this,'Kaki foncé')"></div>
+          <div class="swatch" title="Noir"          style="background:#1C1C1C;" onclick="switchB2('b2-noir',this,'Noir')"></div>
+          <div class="swatch" title="Taupe"         style="background:#8C7B6B;" onclick="switchB2('b2-taupe',this,'Taupe')"></div>
+          <div class="swatch" title="Jaune pastel"  style="background:#F5E06A;" onclick="switchB2('b2-jaune',this,'Jaune pastel')"></div>
+        </div>
+        <p id="b2-colorLabel" style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-mid);margin-top:.4rem;">Vert anis</p>
+        <p class="product-price">25,00 €</p>
+        <button class="btn-shopify" id="btn-b2" onclick="ajouterAuPanier(selectedVariants.b2, this)">Ajouter au panier</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENSEMBLES -->
+<section id="ensembles">
+  <div class="section-header">
+    <p class="section-tag">Collection</p>
+    <h2 class="section-title">Nos Ensembles</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div style="max-width:500px;margin:0 auto;">
+    <div class="product-card">
+
+      <!-- Carrousel -->
+      <div class="carousel" id="ensembleCarousel" style="position:relative;overflow:hidden;">
+        <div class="carousel-track" id="carouselTrack" style="display:flex;transition:transform .4s ease;">
+          <!-- Taupe -->
+          <img class="carousel-slide" src="ensemble-taupe-1.jpeg" alt="Ensemble Taupe" style="min-width:100%;object-fit:contain;background:#F5EFE6;"/>
+          <img class="carousel-slide" src="ensemble-taupe-2.jpeg" alt="Ensemble Taupe poche" style="min-width:100%;object-fit:contain;background:#F5EFE6;"/>
+          <!-- Noir -->
+          <img class="carousel-slide" src="ensemble-noir-1.jpeg" alt="Ensemble Noir" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <img class="carousel-slide" src="ensemble-noir-2.jpeg" alt="Ensemble Noir poche" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <!-- Kaki -->
+          <img class="carousel-slide" src="ensemble-kaki-1.jpeg" alt="Ensemble Kaki" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <img class="carousel-slide" src="ensemble-kaki-2.jpeg" alt="Ensemble Kaki poche" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <!-- Bleu -->
+          <img class="carousel-slide" src="ensemble-bleu-1.jpeg" alt="Ensemble Bleu" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <img class="carousel-slide" src="ensemble-bleu-2.jpeg" alt="Ensemble Bleu poche" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <!-- Rose -->
+          <img class="carousel-slide" src="ensemble-rose-1.jpeg" alt="Ensemble Rose" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <img class="carousel-slide" src="ensemble-rose-2.jpeg" alt="Ensemble Rose poche" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <!-- Jaune -->
+          <img class="carousel-slide" src="ensemble-jaune-1.jpeg" alt="Ensemble Jaune" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+          <img class="carousel-slide" src="ensemble-jaune-2.jpeg" alt="Ensemble Jaune poche" style="min-width:100%;object-fit:contain;background:#F5EFE6;display:none"/>
+        </div>
+
+        <!-- Flèches -->
+        <button onclick="carouselPrev()" style="position:absolute;left:.8rem;top:50%;transform:translateY(-50%);background:rgba(245,239,230,.85);border:none;width:36px;height:36px;cursor:pointer;font-size:1.1rem;color:var(--bordeaux);">‹</button>
+        <button onclick="carouselNext()" style="position:absolute;right:.8rem;top:50%;transform:translateY(-50%);background:rgba(245,239,230,.85);border:none;width:36px;height:36px;cursor:pointer;font-size:1.1rem;color:var(--bordeaux);">›</button>
+
+        <!-- Dots -->
+        <div id="carouselDots" style="position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%);display:flex;gap:6px;">
+          <span class="dot active-dot" onclick="carouselGoTo(0)" style="width:7px;height:7px;border-radius:50%;background:var(--bordeaux);cursor:pointer;opacity:1;transition:.2s;"></span>
+          <span class="dot" onclick="carouselGoTo(1)" style="width:7px;height:7px;border-radius:50%;background:var(--bordeaux);cursor:pointer;opacity:.35;transition:.2s;"></span>
+        </div>
+
+        <span class="product-badge">Ensemble</span>
+      </div>
+
+      <div class="product-info">
+        <h3 class="product-name">Ensemble Ifanea</h3>
+        <p class="product-desc">Ensemble coordonné — veste kimono ceinturée et jupe longue. Disponible en 6 coloris.</p>
+
+        <!-- Swatches couleurs réelles -->
+        <div class="color-swatches" style="margin-top:.8rem;">
+          <div class="swatch active" data-color="taupe" style="background:#A89880;" title="Taupe" onclick="switchColor('taupe',this)"></div>
+          <div class="swatch" data-color="noir" style="background:#1C1C1C;" title="Noir" onclick="switchColor('noir',this)"></div>
+          <div class="swatch" data-color="kaki" style="background:#8A9E6E;" title="Kaki" onclick="switchColor('kaki',this)"></div>
+          <div class="swatch" data-color="bleu" style="background:#8DAFC8;" title="Bleu ciel" onclick="switchColor('bleu',this)"></div>
+          <div class="swatch" data-color="rose" style="background:#E8B4C0;" title="Rose" onclick="switchColor('rose',this)"></div>
+          <div class="swatch" data-color="jaune" style="background:#F0E060;" title="Jaune" onclick="switchColor('jaune',this)"></div>
+        </div>
+        <p id="colorLabel" style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-mid);margin-top:.4rem;">Taupe</p>
+
+        <p class="product-price">22,50 €</p>
+        <button class="btn-shopify" id="btn-ens" onclick="ajouterAuPanier(selectedVariants.ens, this)">Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section>
+  <div id="about">
+    <div class="section-header">
+      <p class="section-tag">Notre histoire</p>
+      <h2 class="section-title">À propos d'Ifanea Studio</h2>
+      <div class="section-line"></div>
+    </div>
+    <p>
+      Ifanea Studio est une marque pensée pour toutes les femmes qui souhaitent allier modestie et style. 
+      Chaque pièce est sélectionnée avec soin pour offrir confort, qualité et élégance — que ce soit à la plage ou au quotidien.
+    </p>
+    <p>
+      Nos créations s'adressent à des femmes modernes, fières de leur identité, qui refusent de choisir entre tendance et valeurs.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <p class="section-tag">Nous retrouver</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-grid">
+
+    <a class="contact-card" href="https://instagram.com/ifanea.studio" target="_blank">
+      <div class="contact-icon">📸</div>
+      <p class="contact-platform">Instagram</p>
+      <p class="contact-handle">@ifanea.studio</p>
+    </a>
+
+    <a class="contact-card" href="https://tiktok.com/@ifanea.studio" target="_blank">
+      <div class="contact-icon">🎵</div>
+      <p class="contact-platform">TikTok</p>
+      <p class="contact-handle">@ifanea.studio</p>
+    </a>
+
+    <a class="contact-card" href="https://snapchat.com/add/ifaneastudio" target="_blank">
+      <div class="contact-icon">👻</div>
+      <p class="contact-platform">Snapchat</p>
+      <p class="contact-handle">ifaneastudio</p>
+    </a>
+
+    <a class="contact-card" href="mailto:ifaneastudio@gmail.com">
+      <div class="contact-icon">✉️</div>
+      <p class="contact-platform">Email</p>
+      <p class="contact-handle">ifaneastudio@gmail.com</p>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Ifanea Studio — Tous droits réservés</p>
+</footer>
+
+<!-- ══════════════════════════════════
+     INTÉGRATION SHOPIFY (Buy Button)
+     ══════════════════════════════════
+  Pour connecter Shopify :
+  1. Dans ton admin Shopify → Applications → Buy Button Channel
+  2. Crée un bouton pour chaque produit
+  3. Shopify génère un script → remplace les boutons ci-dessous
+  
+  Exemple du script Shopify à coller avant 
+<!-- Shopify Buy Button hidden nodes -->
+<div id='product-component-1780348656363' style='display:none'></div>
+<div id='product-component-1780348704522' style='display:none'></div>
+<div id='product-component-1780348728050' style='display:none'></div>
+
+<!-- Panier flottant -->
+<div id="cart-drawer" style="
+  position:fixed;top:0;right:-400px;width:360px;height:100vh;
+  background:var(--beige);z-index:999;
+  box-shadow:-4px 0 20px rgba(0,0,0,0.15);
+  transition:right .3s ease;
+  display:flex;flex-direction:column;
+">
+  <div style="padding:1.5rem;border-bottom:1px solid var(--beige-mid);display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--bordeaux);">Mon Panier</span>
+    <button onclick="fermerPanier()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-mid);">×</button>
+  </div>
+  <div id="cart-items" style="flex:1;overflow-y:auto;padding:1.5rem;"></div>
+  <div style="padding:1.5rem;border-top:1px solid var(--beige-mid);">
+    <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+      <span style="font-weight:600;">Total</span>
+      <span id="cart-total" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--bordeaux);">0,00 €</span>
+    </div>
+    <button onclick="finaliserCommande()" class="btn-shopify" style="width:100%;padding:1rem;">Finaliser la commande</button>
+  </div>
+</div>
+<div id="cart-overlay" onclick="fermerPanier()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:998;"></div>
+
+<!-- Bouton panier fixe -->
+<button onclick="ouvrirPanier()" id="cart-btn" style="
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--bordeaux);color:var(--beige);
+  border:none;border-radius:50px;
+  padding:.9rem 1.5rem;
+  font-family:'Montserrat',sans-serif;
+  font-size:.75rem;font-weight:600;letter-spacing:.1em;
+  cursor:pointer;z-index:997;
+  box-shadow:0 4px 20px rgba(107,26,42,0.4);
+  display:flex;align-items:center;gap:.5rem;
+">
+  🛒 <span id="cart-count-text">Panier (0)</span>
+</button>
+
+<!-- Toast notification -->
+<div id="toast" style="
+  position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--bordeaux);color:var(--beige);
+  padding:.7rem 1.5rem;border-radius:4px;
+  font-size:.75rem;letter-spacing:.1em;
+  opacity:0;transition:all .3s;z-index:1000;
+  pointer-events:none;
+">✓ Article ajouté</div>
+
+<script>
+  let panier = [];
+
+  const selectedVariants = {
+    b1: '59785981952334',
+    b2: '59786021470542',
+    ens: '59786066821454',
+  };
+
+  const produits = {
+    // Burkini Modèle I
+    '59785981821262': { nom: 'Burkini Modèle I', couleur: 'Noir/Orange', prix: 25.00, img: 'burkini1-noir-rouge.jpeg' },
+    '59785981854030': { nom: 'Burkini Modèle I', couleur: 'Rose/Jaune',  prix: 25.00, img: 'burkini1-rose.jpeg' },
+    '59785981886798': { nom: 'Burkini Modèle I', couleur: 'Noir/Jaune',  prix: 25.00, img: 'burkini1-noir-jaune.jpeg' },
+    '59785981919566': { nom: 'Burkini Modèle I', couleur: 'Marron/Beige',prix: 25.00, img: 'burkini1-marron.jpeg' },
+    '59785981952334': { nom: 'Burkini Modèle I', couleur: 'Jaune/Vert',  prix: 25.00, img: 'burkini1-jaune.jpeg' },
+    '59785981985102': { nom: 'Burkini Modèle I', couleur: 'Noir/Rouge',  prix: 25.00, img: 'burkini1-marine.jpeg' },
+    // Burkini Modèle II
+    '59786021470542': { nom: 'Burkini Modèle II', couleur: 'Vert clair', prix: 25.00, img: 'burkini2-anis.jpeg' },
+    '59786021503310': { nom: 'Burkini Modèle II', couleur: 'Vert kaki',  prix: 25.00, img: 'burkini2-kaki.jpeg' },
+    '59786021536078': { nom: 'Burkini Modèle II', couleur: 'Noir',       prix: 25.00, img: 'burkini2-noir.jpeg' },
+    '59786021568846': { nom: 'Burkini Modèle II', couleur: 'Taupe',      prix: 25.00, img: 'burkini2-taupe.jpeg' },
+    '59786021601614': { nom: 'Burkini Modèle II', couleur: 'Jaune',      prix: 25.00, img: 'burkini2-jaune.jpeg' },
+    // Ensemble Ifanea
+    '59786066821454': { nom: 'Ensemble Ifanea', couleur: 'Jaune',        prix: 22.50, img: 'ensemble-jaune-1.jpeg' },
+    '59786066854222': { nom: 'Ensemble Ifanea', couleur: 'Vert kaki',    prix: 22.50, img: 'ensemble-kaki-1.jpeg' },
+    '59786066886990': { nom: 'Ensemble Ifanea', couleur: 'Bleu ciel',    prix: 22.50, img: 'ensemble-bleu-1.jpeg' },
+    '59786066919758': { nom: 'Ensemble Ifanea', couleur: 'Taupe',        prix: 22.50, img: 'ensemble-taupe-1.jpeg' },
+    '59786066952526': { nom: 'Ensemble Ifanea', couleur: 'Marron',       prix: 22.50, img: 'ensemble-noir-1.jpeg' },
+    '59786066985294': { nom: 'Ensemble Ifanea', couleur: 'Rose',         prix: 22.50, img: 'ensemble-rose-1.jpeg' },
+  };
+
+  function ajouterAuPanier(variantId, btn) {
+    const produit = produits[variantId];
+    if (!produit) return;
+    const existing = panier.find(p => p.id === variantId);
+    if (existing) {
+      existing.qty++;
+    } else {
+      panier.push({ id: variantId, nom: produit.nom, couleur: produit.couleur, prix: produit.prix, img: produit.img, qty: 1 });
+    }
+    mettreAJourPanier();
+    afficherToast();
+  }
+
+  function mettreAJourPanier() {
+    const total = panier.reduce((s, p) => s + p.prix * p.qty, 0);
+    const count = panier.reduce((s, p) => s + p.qty, 0);
+    document.getElementById('cart-count-text').textContent = count === 0 ? 'Panier (0)' : count === 1 ? 'Panier (1 article)' : `Panier (${count} articles)`;
+    document.getElementById('cart-total').textContent = total.toFixed(2).replace('.', ',') + ' €';
+    
+    const itemsEl = document.getElementById('cart-items');
+    if (panier.length === 0) {
+      itemsEl.innerHTML = '<p style="text-align:center;color:var(--text-mid);margin-top:2rem;">Votre panier est vide</p>';
+      return;
+    }
+    itemsEl.innerHTML = panier.map(p => `
+      <div style="display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--beige-mid);">
+        <img src="${p.img}" style="width:65px;height:80px;object-fit:cover;object-position:center top;border-radius:4px;flex-shrink:0;"/>
+        <div style="flex:1;">
+          <p style="font-size:.8rem;font-weight:600;margin-bottom:.1rem;">${p.nom}</p>
+          <p style="font-size:.7rem;color:var(--text-mid);margin-bottom:.2rem;">Coloris : ${p.couleur}</p>
+          <p style="font-size:.75rem;color:var(--bordeaux);font-weight:600;">${(p.prix * p.qty).toFixed(2).replace('.', ',')} €</p>
+          <div style="display:flex;align-items:center;gap:.5rem;margin-top:.4rem;">
+            <button onclick="changerQty('${p.id}',-1)" style="background:var(--beige-mid);border:none;width:26px;height:26px;cursor:pointer;font-size:1rem;border-radius:4px;">−</button>
+            <span style="font-size:.85rem;font-weight:600;">${p.qty}</span>
+            <button onclick="changerQty('${p.id}',1)" style="background:var(--beige-mid);border:none;width:26px;height:26px;cursor:pointer;font-size:1rem;border-radius:4px;">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function changerQty(id, delta) {
+    const item = panier.find(p => p.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) panier = panier.filter(p => p.id !== id);
+    mettreAJourPanier();
+  }
+
+  function ouvrirPanier() {
+    document.getElementById('cart-drawer').style.right = '0';
+    document.getElementById('cart-overlay').style.display = 'block';
+  }
+
+  function fermerPanier() {
+    document.getElementById('cart-drawer').style.right = '-400px';
+    document.getElementById('cart-overlay').style.display = 'none';
+  }
+
+  function afficherToast() {
+    const t = document.getElementById('toast');
+    t.style.opacity = '1';
+    t.style.transform = 'translateX(-50%) translateY(0)';
+    setTimeout(() => {
+      t.style.opacity = '0';
+      t.style.transform = 'translateX(-50%) translateY(20px)';
+    }, 2000);
+  }
+
+  // ── BURKINI 1 ──
+  const b1Ids = ['b1-jaune','b1-noir-rouge','b1-noir-jaune','b1-rose','b1-marron','b1-marine'];
+  const b1VariantMap = {
+    'b1-jaune':      '59785981952334',
+    'b1-noir-rouge': '59785981985102',
+    'b1-noir-jaune': '59785981886798',
+    'b1-rose':       '59785981854030',
+    'b1-marron':     '59785981919566',
+    'b1-marine':     '59785981821262',
+  };
+  function switchB1(id, el, label) {
+    b1Ids.forEach(i => { const el2 = document.getElementById(i); if(el2) el2.style.display='none'; });
+    document.getElementById(id).style.display = 'block';
+    document.getElementById('b1-colorLabel').textContent = label;
+    el.closest('.product-card').querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    selectedVariants.b1 = b1VariantMap[id];
+  }
+
+  // ── BURKINI 2 ──
+  const b2Ids = ['b2-anis','b2-kaki','b2-noir','b2-taupe','b2-jaune'];
+  const b2VariantMap = {
+    'b2-anis':  '59786021470542',
+    'b2-kaki':  '59786021503310',
+    'b2-noir':  '59786021536078',
+    'b2-taupe': '59786021568846',
+    'b2-jaune': '59786021601614',
+  };
+  function switchB2(id, el, label) {
+    b2Ids.forEach(i => { const el2 = document.getElementById(i); if(el2) el2.style.display='none'; });
+    document.getElementById(id).style.display = 'block';
+    document.getElementById('b2-colorLabel').textContent = label;
+    el.closest('.product-card').querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    selectedVariants.b2 = b2VariantMap[id];
+  }
+
+  // ── ENSEMBLES ──
+  const colorMap = {
+    taupe: { slides:[0,1],  label:'Taupe' },
+    noir:  { slides:[2,3],  label:'Noir' },
+    kaki:  { slides:[4,5],  label:'Kaki' },
+    bleu:  { slides:[6,7],  label:'Bleu ciel' },
+    rose:  { slides:[8,9],  label:'Rose' },
+    jaune: { slides:[10,11],label:'Jaune' },
+  };
+  const ensVariantMap = {
+    taupe: '59786066919758',
+    noir:  '59786066952526',
+    kaki:  '59786066854222',
+    bleu:  '59786066886990',
+    rose:  '59786066985294',
+    jaune: '59786066821454',
+  };
+  let currentColor = 'taupe';
+  let currentIndex = 0;
+
+  function getSlides() { return document.querySelectorAll('.carousel-slide'); }
+  function showSlide(globalIndex) {
+    getSlides().forEach((s,i) => s.style.display = i === globalIndex ? 'block' : 'none');
+  }
+  function updateDots(idx) {
+    document.querySelectorAll('.dot').forEach((d,i) => { d.style.opacity = i===idx ? '1' : '.35'; });
+  }
+  function carouselNext() {
+    const pair = colorMap[currentColor].slides;
+    currentIndex = currentIndex === 0 ? 1 : 0;
+    showSlide(pair[currentIndex]); updateDots(currentIndex);
+  }
+  function carouselPrev() { carouselNext(); }
+  function carouselGoTo(idx) {
+    const pair = colorMap[currentColor].slides;
+    currentIndex = idx;
+    showSlide(pair[currentIndex]); updateDots(currentIndex);
+  }
+  function switchColor(color, el) {
+    currentColor = color; currentIndex = 0;
+    showSlide(colorMap[color].slides[0]); updateDots(0);
+    document.getElementById('colorLabel').textContent = colorMap[color].label;
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    selectedVariants.ens = ensVariantMap[color];
+  }
+
+  // Init carousel
+  showSlide(0); updateDots(0);
+
+  function finaliserCommande() {
+    if (panier.length === 0) return;
+    // Build Shopify cart URL with all items
+    const items = panier.map(p => p.id + ':' + p.qty).join(',');
+    window.location.href = 'https://ifanea-studio.myshopify.com/cart/' + items;
+  }
+
+  // Init
+  mettreAJourPanier();
+</script>
+
+</body>
+</html>
